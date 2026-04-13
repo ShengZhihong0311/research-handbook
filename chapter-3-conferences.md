@@ -1,6 +1,58 @@
 # 第三章：情报站（Conferences & Circles）
 
-> 学术圈地图与审稿黑话解码
+> 学术圈地图、术语解码与论文格式详解
+
+---
+
+## 3.0 学术术语速查表
+
+> 科研入门者必懂的常用术语
+
+### 论文类型与发表形式
+
+| 术语 | 中文 | 解释 |
+|------|------|------|
+| **Oral** | 口头报告 | 顶会中最高荣誉，通常只有 2-5% 的论文获得。作者需要在会议上做 15-20 分钟的口头报告。 |
+| **Spotlight** | 聚光灯报告 | 介于 Oral 和 Poster 之间，通常 5-10% 的论文获得。报告时间较短（5-10 分钟），但关注度较高。 |
+| **Poster** | 海报展示 | 最常见的发表形式，约 80-90% 的接收论文。作者在海报区展示并与参观者讨论。 |
+| **Workshop** | 研讨会论文 | 附属于主会的专题会议，录用率较高，适合早期研究或特定方向。 |
+| **Proceedings** | 会议论文集 | 会议正式收录的论文集合，被视为正式发表。 |
+| **Preprint / arXiv** | 预印本 | 未正式发表的论文草稿，发布在 arXiv 等平台。不属于正式发表，可引用但需注明。 |
+
+### 实验与对比
+
+| 术语 | 中文 | 解释 |
+|------|------|------|
+| **Baseline** | 基线方法 | 用于对比的代表性方法。实验中必须包含 Baseline 对比，证明你的方法有改进。 |
+| **Benchmark** | 基准测试 | 标准化的测试数据集和评估指标，用于公平对比不同方法。如 GLUE、ImageNet。 |
+| **SOTA** | 当前最佳 | State-of-the-Art，指某个任务上的最高性能。论文通常目标是超越 SOTA。 |
+| **Ablation Study** | 消融实验 | 逐模块移除/替换的实验，证明每个模块的必要性。 |
+| **Hyperparameter** | 超参数 | 模型训练前需设置的参数（如学习率、层数），需要调优。 |
+| **Transfer Learning** | 迁移学习 | 将一个任务的模型用于另一个任务，常见于预训练模型应用。 |
+
+### 审稿流程术语
+
+| 术语 | 中文 | 解释 |
+|------|------|------|
+| **Desk Reject** | 直接拒稿 | 编辑/主席在进入正式审稿前直接拒稿，常见原因：格式不符、一稿多投、主题不符。 |
+| **Double-Blind** | 双盲评审 | 作者和审稿人互不知道身份。论文中必须隐去所有作者信息。ICML/NeurIPS 采用此模式。 |
+| **Single-Blind** | 单盲评审 | 审稿人知道作者身份，作者不知道审稿人。无需特殊处理。 |
+| **Rebuttal** | 反驳/回复 | 作者回复审稿意见的机会，通常有 5-7 天时间。抓住机会逐条回应。 |
+| **Major Revision** | 大修 | 需较大改动才能接受，要认真对待每个意见。 |
+| **Minor Revision** | 小修 | 修改后基本可接受，快速完成及时提交。 |
+| **Accept** | 接收 | 论文被会议/期刊录用。 |
+| **Reject** | 拒稿 | 论文被拒绝，需分析原因改进后投其他会议。 |
+| **Camera-Ready** | 最终版本 | 接收后提交的最终排版版本，将正式发表于 Proceedings。 |
+
+### 其他常用术语
+
+| 术语 | 中文 | 解释 |
+|------|------|------|
+| **Reviewer** | 审稿人 | 负责评审论文的专家，通常每篇论文有 2-4 位审稿人。 |
+| **Area Chair (AC)** | 区域主席 | 负责协调某个领域的审稿工作，汇总审稿意见给出最终建议。 |
+| **Meta-Review** | 综合评审 | AC 撰写的综合评审意见，汇总各 Reviewer 的意见并给出建议。 |
+| **Author Response** | 作者回复 | 同 Rebuttal，作者对审稿意见的正式回复。 |
+| **Supplementary Material** | 补充材料 | 附录、代码、视频等补充内容，不计入正文页数。 |
 
 ---
 
@@ -78,7 +130,180 @@ settings. The results show that...
 
 ---
 
-## 3.4 ICML 2026 投稿指南（实例解析）
+## 3.4 ICML 论文格式详解
+
+> 以 ICML 为例，详解顶会论文的具体格式要求
+
+### 页数限制
+
+| 部分 | 要求 |
+|------|------|
+| **正文** | 不超过 8 页 |
+| **参考文献** | 不计入 8 页限制，可无限 |
+| **Impact Statement** | 不计入页数，必须包含 |
+| **附录** | 不计入 8 页限制，可无限 |
+| **Camera-Ready 额度** | 接收后可额外增加 1 页（共 9 页） |
+
+### 字体与排版
+
+| 项目 | 规格 |
+|------|------|
+| **字体** | Times Roman 或 Computer Modern |
+| **正文字号** | 10pt |
+| **标题字号** | 按层级递减（Section 12pt, Subsection 11pt） |
+| **行距** | 单倍行距 |
+| **边距** | 使用官方模板，无需手动设置 |
+| **公式字号** | 与正文一致（10pt） |
+
+### 标题格式
+
+```latex
+% 标题使用 \title 命令
+\title{Your Paper Title Here}
+
+% 作者使用 \author 命令，双盲评审时不填写
+% 双盲模式：注释掉 \author 行
+% \author{Author Name \and Author Name}
+```
+
+### 图片格式规范
+
+| 要求 | 说明 |
+|------|------|
+| **格式** | PDF、PNG、EPS（优先 PDF） |
+| **分辨率** | 至少 300 DPI |
+| **宽度** | 单栏图不超过 3.3 英寸，双栏图不超过 7 英寸 |
+| **字体** | 图中文字使用 8pt 以上，清晰可读 |
+| **标注** | 图标题在图下方，使用 `\caption{}` |
+
+```latex
+% 单栏图片
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figure.pdf}
+  \caption{Description of the figure.}
+  \label{fig:example}
+\end{figure}
+
+% 双栏图片
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.9\textwidth]{large_figure.pdf}
+  \caption{Description of the large figure.}
+  \label{fig:large}
+\end{figure*}
+```
+
+### 表格格式规范
+
+| 要求 | 说明 |
+|------|------|
+| **位置** | 优先放在首次引用处附近 |
+| **标题** | 表标题在表上方 |
+| **对齐** | 数值列居中对齐，文本列左对齐 |
+| **加粗** | 最佳结果加粗标注 |
+| **显著性** | 用 † 或 * 标注统计显著性 |
+
+```latex
+\begin{table}
+  \centering
+  \caption{Comparison of methods on benchmark datasets.}
+  \label{tab:comparison}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Accuracy & F1-Score \\
+    \midrule
+    Baseline A & 78.2 & 0.76 \\
+    Baseline B & 82.1 & 0.81 \\
+    \textbf{Ours} & \textbf{86.3$^\dagger$} & \textbf{0.85$^\dagger$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+```
+
+### 数学公式格式
+
+```latex
+% 行内公式
+The loss function is defined as $L = \sum_{i=1}^N (y_i - \hat{y}_i)^2$.
+
+% 行间公式（编号）
+\begin{equation}
+  \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+  \label{eq:attention}
+\end{equation}
+
+% 多行公式
+\begin{align}
+  L &= L_1 + L_2 \label{eq:loss1} \\
+    &= \sum_{i} (y_i - f(x_i))^2 + \lambda \|W\|^2 \label{eq:loss2}
+\end{align}
+```
+
+### 参考文献格式
+
+ICML 使用作者-年份制：
+
+```latex
+% 引用格式
+\cite{vaswani2017attention}  % 单篇引用
+\cite{vaswani2017attention,devlin2019bert}  % 多篇引用
+\citep{vaswani2017attention}  % 括号形式：(Vaswani et al., 2017)
+\citet{vaswani2017attention}  % 文本形式：Vaswani et al. (2017)
+
+% BibTeX 条目
+@inproceedings{vaswani2017attention,
+  title={Attention is all you need},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and others},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2017}
+}
+```
+
+### Impact Statement 格式
+
+必须包含，不计入页数：
+
+```latex
+\section*{Impact Statement}
+
+This paper presents work whose goal is to advance the field of machine learning.
+There are many potential societal consequences of our work, none of which we feel
+must be specifically highlighted here.
+
+% 如有特殊伦理影响，需详细讨论：
+% Alternatively, if your work has specific ethical concerns:
+% Our work involves [specific application], which may raise concerns about [X].
+% We discuss these implications in Section [Y].
+```
+
+### 附录格式
+
+```latex
+% 使用 \appendix 命令
+\appendix
+
+\section{Proof of Theorem 1}
+\label{sec:proof}
+...
+
+\section{Additional Experiments}
+\label{sec:add-exp}
+...
+```
+
+### 补充材料格式
+
+| 项目 | 要求 |
+|------|------|
+| **格式** | 单个 PDF 文件或 ZIP 包 |
+| **内容** | 代码、数据、额外实验、详细证明 |
+| **大小** | 通常不超过 100MB |
+| **提交** | 与正文一起提交，无单独截止日期 |
+
+---
+
+## 3.5 ICML 2026 投稿指南（实例解析）
 
 > 以 ICML 2026 为例，详解顶会投稿流程与政策要求
 
@@ -101,16 +326,6 @@ settings. The results show that...
 | **全文提交** | 2026-01-28 AoE | 1月29日 12:00 UTC+8 |
 
 > **AoE (Anywhere on Earth)** = UTC-12 时区，即全球最晚时区。北京时间需加约 12 小时换算。
-
-### 论文格式要求
-
-| 项目 | 要求 |
-|------|------|
-| **正文页数** | 8 页（不含参考文献、Impact Statement、附录） |
-| **参考文献** | 无页数限制 |
-| **最终版** | 接收后可额外增加 1 页 |
-| **补充材料** | 无单独截止日期，与正文一起提交 |
-| **格式文件** | 必须使用官方 Style Files（见 Author Instructions） |
 
 ### 2026 新政策解读
 
@@ -198,22 +413,6 @@ settings. The results show that...
 
 > **Prompt Injection**：在论文中插入特殊文本以操控审稿 LLM → 直接 Desk Reject
 
-### Impact Statement 要求
-
-```
-必须包含（不占页数）：
-- 潜在更广泛影响
-- 伦理考量
-- 社会后果
-
-标准模板（可直接使用）：
-"This paper presents work whose goal is to advance the field of machine learning.
-There are many potential societal consequences of our work, none of which we feel
-must be specifically highlighted here."
-
-如有特殊伦理影响需详细讨论
-```
-
 ### 伦理违规后果
 
 ```
@@ -262,4 +461,5 @@ must be specifically highlighted here."
 2. Reject 后认真分析原因，针对性改进
 3. Major Revision 是好信号，务必认真回复
 4. 提前 2-3 周准备投稿，预留格式检查时间
+5. 使用官方模板，避免格式问题导致 Desk Reject
 ```
